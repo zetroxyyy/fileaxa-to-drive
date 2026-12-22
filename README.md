@@ -1,10 +1,12 @@
-# My File Vault
+# FileAxa to Drive
 
-A private, full-stack Next.js 14 application for transferring files from FileAxa directly to Google Drive.
+Moves files from FileAxa straight into your Google Drive. The file streams through the server and is never stored there, so your own internet connection does not carry it twice.
+
+A small personal tool by [Aaditya Chhetri](https://zetroxy.me). You run your own copy with your own accounts.
 
 ## Features
 
-- 🔐 **Password-protected access** - Simple hardcoded password gate
+- 🔐 **Password page** - Keeps casual visitors out (see Security Notes)
 - 📋 **Link management** - Save and organize FileAxa links
 - 🔑 **Secure credentials** - FileAxa credentials encrypted with client-side encryption
 - ☁️ **Google Drive integration** - OAuth 2.0 with Google Drive API
@@ -95,6 +97,7 @@ Visit `http://localhost:3000` and enter your password.
 
 ## Security Notes
 
+- **The site password is only a curtain, not a lock.** It is in the page's code (`NEXT_PUBLIC_…`), so somebody with technical knowledge can read it. Keep your copy on your own computer or behind a real login, and never publish its address.
 - Site password is stored in `.env.local` (change it!)
 - FileAxa credentials are encrypted client-side before sending to server
 - Google OAuth token stored in next-auth session (secure, HttpOnly cookie)
